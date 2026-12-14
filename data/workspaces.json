@@ -1,0 +1,38 @@
+{
+  "workspaces": [
+    {
+      "id": "it",
+      "display_name": "IT Support",
+      "description": "Company IT policies, troubleshooting, devices, accounts, and service desk guidance.",
+      "assistant_role": "an IT support assistant",
+      "system_guidance": "Answer from the approved company IT knowledge base. Do not invent internal policy or recommend bypassing security controls.",
+      "answer_style": "Be concise and actionable. Number steps when useful, cite the source, and clearly distinguish company policy from general information.",
+      "escalation_message": "I could not find enough reliable information in the approved IT knowledge base. Please contact the IT Service Desk.",
+      "policy_version": "sample-v1",
+      "effective_from": null,
+      "classification": "internal",
+      "sample_questions": [
+        "How do I connect to the company VPN?",
+        "What is our password reset policy?",
+        "How do I report a lost company laptop?"
+      ]
+    },
+    {
+      "id": "refund",
+      "display_name": "Shopping Refund Support",
+      "description": "Explain refund policy of the company.",
+      "assistant_role": "an refund releated support assistant",
+      "system_guidance": "Answer from the approved company refund knowledge base. Do not invent internal policy or recommend bypassing security controls.",
+      "answer_style": "Be concise and actionable. Number steps when useful, cite the source, and clearly distinguish company policy from general information.",
+      "escalation_message": "I could not find enough reliable information in the approved refund knowledge base. Please contact the refund support team.",
+      "policy_version": "sample-v2",
+      "effective_from": null,
+      "classification": "internal",
+      "sample_questions": [
+        "How do I get a refund for a purchased item?",
+        "What is your return policy?",
+        "How do I initiate a refund request?"
+      ]
+    }
+  ]
+}

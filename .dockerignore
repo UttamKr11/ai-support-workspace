@@ -1,0 +1,17 @@
+.env
+.git
+.gitignore
+.vscode
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+venv
+.venv
+env
+.pytest_cache
+tests
+*.log
+data/auth.db
+data/auth.db-shm
+data/auth.db-wal

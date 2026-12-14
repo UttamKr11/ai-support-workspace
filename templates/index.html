@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <section id="loginPanel" class="auth-screen">
+      <form id="loginForm" class="auth-card">
+        <div class="brand-badge">SUPPORT WORKSPACES</div>
+        <h1>Sign in</h1>
+        <p class="muted">Use your account to access authorized support knowledge.</p>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="send-btn full">Sign in</button>
+        <div id="loginStatus" class="upload-status" role="status"></div>
+      </form>
+    </section>
+
+    <div id="appShell" class="shell hidden">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-badge">SUPPORT WORKSPACES</div>
+          <h1 id="workspaceTitle">Support<br />Agentic RAG</h1>
+          <p id="workspaceDescription" class="muted"></p>
+        </div>
+
+        <div class="workflow-card">
+          <h3>Support Workflow</h3>
+          <div class="flow-step">1. Route question</div>
+          <div class="flow-step">2. Retrieve workspace KB</div>
+          <div class="flow-step">3. Grade evidence</div>
+          <div class="flow-step">4. Apply workspace fallback rules</div>
+          <div class="flow-step">5. Rewrite & retry</div>
+          <div class="flow-step">6. Grounded answer</div>
+        </div>
+
+        <button id="openUpload" class="secondary-btn hidden">
+          + Add Workspace Document
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="status-dot"></span>
+            <label class="sr-only" for="workspaceSelect">Support workspace</label>
+            <select id="workspaceSelect" aria-label="Support workspace"></select>
+          </div>
+          <div class="session-controls">
+            <span id="signedInUser" class="pill"></span>
+            <button id="openUserAdmin" class="secondary-btn hidden">Manage Users</button>
+            <button id="logoutButton" class="secondary-btn">Sign out</button>
+          </div>
+        </header>
+
+        <section id="chat" class="chat-area">
+          <div class="message assistant">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              <strong id="welcomeTitle">How can I help?</strong>
+              <p id="welcomeText">Choose a support workspace and ask a question.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="composer-wrap">
+          <div id="examples" class="examples"></div>
+          <form id="chatForm" class="composer">
+            <textarea
+              id="question"
+              rows="2"
+              placeholder="Ask a support question..."
+              required
+            ></textarea>
+            <button type="submit" class="send-btn">Ask Agent</button>
+          </form>
+        </section>
+      </main>
+
+      <aside class="trace-panel">
+        <h2>Agent Trace</h2>
+        <p class="muted">Watch LangGraph decisions while the request runs.</p>
+        <div id="trace" class="trace-list">
+          <div class="empty">No request yet.</div>
+        </div>
+        <div class="source-box">
+          <span>Final Source</span>
+          <strong id="sourceUsed">—</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div id="uploadModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Ingest Workspace Document</h2>
+          <button id="closeUpload">×</button>
+        </div>
+        <p class="muted">
+          Upload PDF, TXT, Markdown, or DOCX. The file is indexed only for the
+          selected workspace and your tenant.
+        </p>
+        <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx" aria-label="Choose a document" />
+        <button id="uploadBtn" class="send-btn full">Index Document</button>
+        <div id="uploadStatus" class="upload-status"></div>
+      </div>
+    </div>
+
+    <div id="adminModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Manage Workspace Users</h2>
+          <button id="closeAdmin">×</button>
+        </div>
+        <form id="createUserForm">
+          <label for="newUsername">Username</label>
+          <input id="newUsername" required minlength="3" maxlength="64" autocomplete="off" />
+          <label for="newPassword">Temporary password (12+ characters)</label>
+          <input id="newPassword" type="password" required minlength="12" maxlength="256" autocomplete="new-password" />
+          <fieldset>
+            <legend>Workspace access</legend>
+            <div id="userWorkspaceOptions" class="workspace-options"></div>
+          </fieldset>
+          <button type="submit" class="send-btn full">Create user</button>
+        </form>
+        <div id="userAdminStatus" class="upload-status" role="status"></div>
+        <h3>Existing users</h3>
+        <div id="userList" class="user-list"></div>
+      </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
